@@ -1,0 +1,2 @@
+# leetcode
+Synced Leetcode Submissions
