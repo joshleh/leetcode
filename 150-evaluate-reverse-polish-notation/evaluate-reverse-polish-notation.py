@@ -1,22 +1,25 @@
 class Solution:
-    def evalRPN(self, tokens: List[str]) -> int:
+    def evalRPN(self, tokens: list[str]) -> int:
         stack = []
-        ops = ['+', '-', '*', '/']
 
-        for tok in tokens:
-            if tok not in ops:
-                stack.append(int(tok))
-            else:
-                b = stack.pop()
+        for t in tokens:
+            if t not in {'+', '-', '*', '/'}:
+                stack.append(int(t))
+            elif t == '+':
                 a = stack.pop()
-                
-                if tok == '+':
-                    stack.append(a + b)
-                elif tok == '-':
-                    stack.append(a - b)
-                elif tok == '*':
-                    stack.append(a * b)
-                else: # tok == "/"
-                    stack.append(int(a / b)) # truncates toward 0
-        
-        return stack[-1]
+                b = stack.pop()
+                stack.append(a + b)
+            elif t == '-':
+                a = stack.pop()
+                b = stack.pop()
+                stack.append(b - a)
+            elif t == '*':
+                a = stack.pop()
+                b = stack.pop()
+                stack.append(a * b)
+            elif t == '/':
+                a = stack.pop()
+                b = stack.pop()
+                stack.append(int(b / a))
+
+        return stack[0]
