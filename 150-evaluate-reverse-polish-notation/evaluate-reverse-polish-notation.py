@@ -2,24 +2,19 @@ class Solution:
     def evalRPN(self, tokens: list[str]) -> int:
         stack = []
 
+        operators = {
+            '+': lambda a, b: a + b,
+            '-': lambda a, b: b - a,
+            '*': lambda a, b: a * b,
+            '/': lambda a, b: int(b/a)
+        }
+
         for t in tokens:
-            if t not in {'+', '-', '*', '/'}:
+            if t not in operators:
                 stack.append(int(t))
-            elif t == '+':
+            else:
                 a = stack.pop()
                 b = stack.pop()
-                stack.append(a + b)
-            elif t == '-':
-                a = stack.pop()
-                b = stack.pop()
-                stack.append(b - a)
-            elif t == '*':
-                a = stack.pop()
-                b = stack.pop()
-                stack.append(a * b)
-            elif t == '/':
-                a = stack.pop()
-                b = stack.pop()
-                stack.append(int(b / a))
+                stack.append(operators[t](a, b))
 
         return stack[0]
